@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StayTouch.RastreoGpsPage"
+             BackgroundColor="#F8F9FA"
+             Title="Rastreo GPS">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+
+            <!-- Tarjeta de Ubicación Actual -->
+            <Frame BackgroundColor="White"
+                   CornerRadius="25"
+                   Padding="25"
+                   HasShadow="True"
+                   Margin="0,0,0,10">
+                <VerticalStackLayout Spacing="15">
+
+                    <!-- Icono y título -->
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <Label Text="📍"
+                               FontSize="40"
+                               Grid.Column="0"/>
+                        <Label Text="UBICACIÓN ACTUAL"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#4A90E2"
+                               Grid.Column="1"
+                               HorizontalOptions="Center"/>
+                        <Label Text="🟢"
+                               FontSize="20"
+                               Grid.Column="2"/>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" 
+                             Color="#E0E0E0" 
+                             Margin="0,5,0,5"/>
+
+                    <!-- Ciudad -->
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto"
+                          ColumnSpacing="10">
+                        <Label Text="📍 Ciudad:"
+                               FontSize="16"
+                               TextColor="#2E3A4E"
+                               FontAttributes="Bold"
+                               Grid.Column="0"/>
+                        <Label x:Name="CiudadLabel"
+                               Text="Obteniendo..."
+                               FontSize="16"
+                               TextColor="#2E3A4E"
+                               Grid.Column="1"/>
+                    </Grid>
+
+                    <!-- Latitud -->
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto"
+                          ColumnSpacing="10"
+                          Margin="0,5,0,0">
+                        <Label Text="🌐 Latitud:"
+                               FontSize="16"
+                               TextColor="#2E3A4E"
+                               FontAttributes="Bold"
+                               Grid.Column="0"/>
+                        <Label x:Name="LatitudLabel"
+                               Text="---"
+                               FontSize="16"
+                               TextColor="#2E3A4E"
+                               Grid.Column="1"/>
+                    </Grid>
+
+                    <!-- Longitud -->
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto"
+                          ColumnSpacing="10"
+                          Margin="0,5,0,0">
+                        <Label Text="🌐 Longitud:"
+                               FontSize="16"
+                               TextColor="#2E3A4E"
+                               FontAttributes="Bold"
+                               Grid.Column="0"/>
+                        <Label x:Name="LongitudLabel"
+                               Text="---"
+                               FontSize="16"
+                               TextColor="#2E3A4E"
+                               Grid.Column="1"/>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Tarjeta de Estado del Rastreo -->
+            <Frame BackgroundColor="White"
+                   CornerRadius="25"
+                   Padding="25"
+                   HasShadow="True"
+                   Margin="0,0,0,10">
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="📡 ESTADO DEL RASTREO"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#4A90E2"
+                           HorizontalOptions="Center"/>
+
+                    <BoxView HeightRequest="1" 
+                             Color="#E0E0E0" 
+                             Margin="0,5,0,5"/>
+
+                    <!-- Estado con indicador visual -->
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          RowDefinitions="Auto"
+                          ColumnSpacing="10">
+
+                        <Label Text="🔄"
+                               FontSize="24"
+                               Grid.Column="0"/>
+
+                        <Label Text="Estado:"
+                               FontSize="16"
+                               TextColor="#2E3A4E"
+                               Grid.Column="1"/>
+
+                        <Label x:Name="EstadoRastreoLabel"
+                               Text="Desactivado"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#FF9800"
+                               Grid.Column="2"/>
+                    </Grid>
+
+                    <!-- Última actualización -->
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto"
+                          ColumnSpacing="10"
+                          Margin="0,5,0,0">
+                        <Label Text="🕐 Última actualización:"
+                               FontSize="14"
+                               TextColor="#7F8C8D"
+                               Grid.Column="0"/>
+                        <Label x:Name="UltimaActualizacionLabel"
+                               Text="---"
+                               FontSize="14"
+                               TextColor="#7F8C8D"
+                               Grid.Column="1"/>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Botón Iniciar/Detener Rastreo -->
+            <Button x:Name="BtnRastreo"
+                    Text="Iniciar Rastreo"
+                    BackgroundColor="#4A90E2"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    CornerRadius="25"
+                    HeightRequest="55"
+                    Margin="0,10,0,0"
+                    Clicked="OnIniciarRastreoClicked"/>
+
+            <!-- Botón Compartir Ubicación -->
+            <Button Text="📤 Compartir Ubicación"
+                    BackgroundColor="#9C27B0"
+                    TextColor="White"
+                    FontSize="16"
+                    CornerRadius="25"
+                    HeightRequest="50"
+                    Margin="0,10,0,0"
+                    Clicked="OnCompartirUbicacionClicked"/>
+
+            <!-- Botón Volver -->
+            <Button Text="Volver"
+                    BackgroundColor="#E9ECEF"
+                    TextColor="#6C757D"
+                    CornerRadius="25"
+                    HeightRequest="45"
+                    Margin="0,20,0,20"
+                    Clicked="OnVolverClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

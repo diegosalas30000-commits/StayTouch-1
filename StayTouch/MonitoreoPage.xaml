@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StayTouch.MonitoreoPage"
+             BackgroundColor="#F8F9FA"
+             Title="Signos Cardíacos">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+
+            <!-- Tarjeta Principal -->
+            <Frame BackgroundColor="White"
+                   CornerRadius="25"
+                   Padding="25"
+                   HasShadow="True"
+                   Margin="0,0,0,10">
+                <VerticalStackLayout Spacing="15"
+                                     HorizontalOptions="Center">
+                    <Label Text="❤️"
+                           FontSize="60"
+                           HorizontalOptions="Center"/>
+                    <Label x:Name="FrecuenciaLabel"
+                           Text="72"
+                           FontSize="72"
+                           FontAttributes="Bold"
+                           TextColor="#D32F2F"
+                           HorizontalOptions="Center"/>
+                    <Label Text="latidos por minuto"
+                           FontSize="16"
+                           TextColor="#7F8C8D"
+                           HorizontalOptions="Center"/>
+                    <Button x:Name="MonitoreoButton"
+                            Text="Iniciar Monitoreo"
+                            BackgroundColor="#4A90E2"
+                            TextColor="White"
+                            FontSize="16"
+                            CornerRadius="25"
+                            HeightRequest="50"
+                            WidthRequest="200"
+                            Margin="0,10,0,0"
+                            Clicked="OnIniciarMonitoreoClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Tarjeta Estadísticas: Mínimo, Promedio, Máximo -->
+            <Frame BackgroundColor="White"
+                   CornerRadius="25"
+                   Padding="20"
+                   HasShadow="True"
+                   Margin="0,0,0,10">
+                <Grid ColumnDefinitions="*,*,*"
+                      ColumnSpacing="15"
+                      HorizontalOptions="FillAndExpand">
+
+                    <!-- Mínimo -->
+                    <VerticalStackLayout Grid.Column="0"
+                                         Spacing="5"
+                                         HorizontalOptions="Center">
+                        <Label x:Name="MinimoLabel"
+                               Text="68"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="#4CAF50"
+                               HorizontalOptions="Center"/>
+                        <Label Text="MÍNIMO"
+                               FontSize="11"
+                               TextColor="#7F8C8D"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+
+                    <!-- Promedio -->
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="5"
+                                         HorizontalOptions="Center">
+                        <Label x:Name="PromedioLabel"
+                               Text="72"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="#4A90E2"
+                               HorizontalOptions="Center"/>
+                        <Label Text="PROMEDIO"
+                               FontSize="11"
+                               TextColor="#7F8C8D"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+
+                    <!-- Máximo -->
+                    <VerticalStackLayout Grid.Column="2"
+                                         Spacing="5"
+                                         HorizontalOptions="Center">
+                        <Label x:Name="MaximoLabel"
+                               Text="85"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="#FF9800"
+                               HorizontalOptions="Center"/>
+                        <Label Text="MÁXIMO"
+                               FontSize="11"
+                               TextColor="#7F8C8D"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Frame>
+
+            <!-- Tarjeta Estado de Salud -->
+            <Frame BackgroundColor="White"
+                   CornerRadius="25"
+                   Padding="20"
+                   HasShadow="True"
+                   Margin="0,0,0,10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="📊 ESTADO DE SALUD"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#4A90E2"/>
+                    <BoxView HeightRequest="1" 
+                             Color="#E0E0E0" 
+                             Margin="0,5,0,5"/>
+
+                    <!-- Fila 1: Estado -->
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto"
+                          ColumnSpacing="10">
+                        <Label Text="Estado:"
+                               FontSize="16"
+                               TextColor="#2E3A4E"
+                               Grid.Column="0"/>
+                        <Label x:Name="EstadoLabel"
+                               Text="Normal"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#4CAF50"
+                               Grid.Column="1"/>
+                    </Grid>
+
+                    <!-- Fila 2: Última medición -->
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto"
+                          ColumnSpacing="10"
+                          Margin="0,5,0,0">
+                        <Label Text="Última medición:"
+                               FontSize="14"
+                               TextColor="#7F8C8D"
+                               Grid.Column="0"/>
+                        <Label x:Name="UltimaMedicionLabel"
+                               Text="Hace 2 min"
+                               FontSize="14"
+                               TextColor="#7F8C8D"
+                               Grid.Column="1"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Tarjeta Recomendación -->
+            <Frame BackgroundColor="#E3F2FD"
+                   CornerRadius="25"
+                   Padding="20"
+                   HasShadow="False"
+                   Margin="0,0,0,10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="💡 RECOMENDACIÓN"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           TextColor="#4A90E2"/>
+                    <Label x:Name="RecomendacionLabel"
+                           Text="Tu ritmo cardíaco está saludable"
+                           FontSize="14"
+                           TextColor="#2E3A4E"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Botón Volver -->
+            <Button Text="Volver"
+                    BackgroundColor="#E9ECEF"
+                    TextColor="#6C757D"
+                    CornerRadius="25"
+                    HeightRequest="45"
+                    Margin="0,10,0,20"
+                    Clicked="OnVolverClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
